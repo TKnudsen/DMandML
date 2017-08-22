@@ -88,8 +88,6 @@ public class DBScan extends WekaClusteringAlgorithm {
 
 	public void setEpsilon(double epsilon) {
 		this.epsilon = epsilon;
-
-//		initializeClusteringAlgorithm();
 	}
 
 	public int getMinPoints() {
@@ -98,7 +96,5 @@ public class DBScan extends WekaClusteringAlgorithm {
 
 	public void setMinPoints(int minPoints) {
 		this.minPoints = minPoints;
-
-//		initializeClusteringAlgorithm();
 	}
 }
