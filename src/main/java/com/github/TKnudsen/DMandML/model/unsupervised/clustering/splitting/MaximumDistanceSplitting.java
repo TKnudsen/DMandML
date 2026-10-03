@@ -86,7 +86,7 @@ public class MaximumDistanceSplitting<T> implements IClusterSplittingAlgorithm<T
 				continue;
 			}
 
-			ICluster<T> c = Clusters.create(list, distanceMatrix, cluster.getName() + "[" + i++ + "]", "SplitCluster");
+			ICluster<T> c = Clusters.create(list, distanceMeasure, cluster.getName() + "[" + i++ + "]", "SplitCluster");
 			splitResult.add(c);
 		}
 
