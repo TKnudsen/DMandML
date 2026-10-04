@@ -13,6 +13,7 @@ import com.github.TKnudsen.ComplexDataObject.data.features.numericalData.Numeric
 import com.github.TKnudsen.ComplexDataObject.model.distanceMeasure.IDistanceMeasure;
 import com.github.TKnudsen.ComplexDataObject.model.tools.StatisticsSupport;
 import com.github.TKnudsen.DMandML.data.cluster.featureVector.FeatureVectorCluster;
+import com.github.TKnudsen.DMandML.data.cluster.featureVector.numerical.NumericalFeatureVectorCluster;
 import com.github.TKnudsen.DMandML.data.cluster.general.GeneralCluster;
 
 /**
@@ -21,6 +22,24 @@ import com.github.TKnudsen.DMandML.data.cluster.general.GeneralCluster;
  */
 public class Clusters {
 
+	/**
+	 * Creates a cluster whose most specific type is chosen from the element type of
+	 * the first element.
+	 *
+	 * Numerical elements yield a NumericalFeatureVectorCluster, mixed elements a
+	 * FeatureVectorCluster of MixedDataFeatureVector, all other elements a
+	 * GeneralCluster. The returned type is a sub-type of Cluster, so callers need
+	 * no casts. Callers that check exact runtime classes may observe a different
+	 * class than before. Typed factories per element kind are the planned next
+	 * step.
+	 *
+	 * @param elements        the elements, may be null or empty (then null is
+	 *                        returned)
+	 * @param distanceMeasure the distance measure of the cluster
+	 * @param name            the name of the cluster
+	 * @param description     the description of the cluster
+	 * @return the cluster or null if no elements are given
+	 */
 	@SuppressWarnings("unchecked")
 	public static <T> Cluster<T> create(List<? extends T> elements, IDistanceMeasure<T> distanceMeasure, String name,
 			String description) {
@@ -32,9 +51,8 @@ public class Clusters {
 
 		Cluster<T> cluster = null;
 		if (element instanceof NumericalFeatureVector) {
-			cluster = (Cluster<T>) new FeatureVectorCluster<NumericalFeatureVector>(
-					(List<NumericalFeatureVector>) elements, (IDistanceMeasure<NumericalFeatureVector>) distanceMeasure,
-					name, description);
+			cluster = (Cluster<T>) new NumericalFeatureVectorCluster((List<NumericalFeatureVector>) elements,
+					(IDistanceMeasure<NumericalFeatureVector>) distanceMeasure, name, description);
 		} else if (element instanceof MixedDataFeatureVector) {
 			cluster = (Cluster<T>) new FeatureVectorCluster<MixedDataFeatureVector>(
 					(List<MixedDataFeatureVector>) elements, (IDistanceMeasure<MixedDataFeatureVector>) distanceMeasure,
@@ -239,8 +257,8 @@ public class Clusters {
 
 //		return new DistanceMatrixParallel<T>(Clusters.getElementList(cluster), cluster.getDistanceMeasure(), true,
 //				true);
-		return new DistanceMatrixBlockedParallel<T>(Clusters.getElementList(cluster), cluster.getDistanceMeasure(), true,
-				true);
+		return new DistanceMatrixBlockedParallel<T>(Clusters.getElementList(cluster), cluster.getDistanceMeasure(),
+				true, true);
 	}
 
 	/**
