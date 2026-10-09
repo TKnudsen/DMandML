@@ -85,8 +85,10 @@ public interface ICluster<T> extends Iterable<T>, ISelfDescription {
 	/**
 	 * variance information produced by the elements of the cluster.
 	 * 
-	 * @deprecated better use measures to calculate characteristics about the
-	 *             instances within the cluster
+	 * It remains a future discussion item if to better use measures to calculate
+	 * characteristics about the instances within the cluster, and remove the
+	 * interface method.
+	 * 
 	 * @return variance information produced by the elements of the cluster
 	 */
 	public double getVariance();
