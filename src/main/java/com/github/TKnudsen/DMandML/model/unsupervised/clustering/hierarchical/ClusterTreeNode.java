@@ -9,16 +9,13 @@ import com.github.TKnudsen.DMandML.data.cluster.ICluster;
 
 /**
  * One node of a {@link ClusterTree}: a cluster plus its parent and children.
- * Carries no visualization state (visibility, filtering, highlighting,
- * ...) -- that belongs in whatever view consumes the tree, keyed by the
- * node or its cluster, not in the tree itself.
  *
  * <p>
- * Equality is identity (not overridden): two nodes holding
- * content-equal clusters at different tree positions are different nodes.
- * Structural mutation ({@link #addChild(ClusterTreeNode)}) is package-private
- * -- only {@link DivisiveHierarchicalClustering} builds the tree -- so the
- * parent/child relationship can never go out of sync once built.
+ * Equality is identity (not overridden): two nodes holding content-equal
+ * clusters at different tree positions are different nodes. Structural mutation
+ * ({@link #addChild(ClusterTreeNode)}) is package-private -- only
+ * {@link DivisiveHierarchicalClustering} builds the tree -- so the parent/child
+ * relationship can never go out of sync once built.
  * </p>
  *
  * @version 1.0
@@ -108,7 +105,6 @@ public final class ClusterTreeNode<T> {
 
 	@Override
 	public String toString() {
-		return "ClusterTreeNode[depth=" + depth() + ", size=" + cluster.size() + ", children=" + children.size()
-				+ "]";
+		return "ClusterTreeNode[depth=" + depth() + ", size=" + cluster.size() + ", children=" + children.size() + "]";
 	}
 }

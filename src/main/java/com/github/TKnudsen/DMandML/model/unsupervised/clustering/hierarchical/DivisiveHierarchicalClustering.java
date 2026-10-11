@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Objects;
 
 import com.github.TKnudsen.ComplexDataObject.model.distanceMeasure.IDistanceMeasure;
-import com.github.TKnudsen.DMandML.data.cluster.Clusters;
 import com.github.TKnudsen.DMandML.data.cluster.ClusteringResult;
+import com.github.TKnudsen.DMandML.data.cluster.Clusters;
 import com.github.TKnudsen.DMandML.data.cluster.ICluster;
 import com.github.TKnudsen.DMandML.data.cluster.IClusteringResult;
 import com.github.TKnudsen.DMandML.model.distanceMeasure.cluster.AverageLinkageDistanceMeasure;
@@ -18,28 +18,21 @@ import com.github.TKnudsen.DMandML.model.unsupervised.clustering.IClusteringAlgo
 import com.github.TKnudsen.DMandML.model.unsupervised.clustering.splitting.MaximumDistanceSplitting;
 
 /**
- * Top-down (divisive) hierarchical clustering: starts with one cluster
- * holding every element and recursively splits it, building a
- * {@link ClusterTree}. Replaces the old {@code com.JB.clustering}
- * {@code AgglomerativeClustering}/{@code ClusterTree}/
- * {@code AgglomerativeClusteringThreadedCreator} (misnamed -- that was
- * divisive too, not agglomerative merging), fixing their concurrency race
- * (tree consumed before the background workers finished), broken
- * {@code Node.clone()}, and the crash/empty-result risks in cluster
- * extraction on a leaf or non-finite variance.
+ * Top-down (divisive) hierarchical clustering: starts with one cluster holding
+ * every element and recursively splits it, building a {@link ClusterTree}.
  *
  * <p>
- * Three seams, each with the old code's default so an unparameterized
- * instance reproduces the same behavior as before:
+ * Three seams, each with the old code's default so an unparameterized instance
+ * reproduces the same behavior as before:
  * </p>
  * <ul>
  * <li>{@code splitter} -- how one cluster becomes several. Default
- * {@link MaximumDistanceSplitting}, unchanged, bisecting by farthest pair.
- * Not limited to two children: a different {@link IClusterSplittingAlgorithm}
- * may return any number.</li>
- * <li>{@code stoppingCriterion} -- whether a cluster is split further,
- * decided per node against its own cluster and depth, so branches stop at
- * different depths naturally. Default {@link MinimumClusterSizeStoppingCriterion}.</li>
+ * {@link MaximumDistanceSplitting}, unchanged, bisecting by farthest pair. Not
+ * limited to two children: a different {@link IClusterSplittingAlgorithm} may
+ * return any number.</li>
+ * <li>{@code stoppingCriterion} -- whether a cluster is split further, decided
+ * per node against its own cluster and depth, so branches stop at different
+ * depths naturally. Default {@link MinimumClusterSizeStoppingCriterion}.</li>
  * <li>{@code childOrdering} -- how a node's new children are ordered among
  * themselves and against their neighbors. Default
  * {@link NearestNeighborChildOrdering}.</li>
@@ -48,8 +41,8 @@ import com.github.TKnudsen.DMandML.model.unsupervised.clustering.splitting.Maxim
  * <p>
  * Tree construction is synchronous: {@link #calculateClustering()} does not
  * return until the whole tree is built, so there is no race between building
- * and reading it (the old threaded creator's background workers could still
- * be running when the caller read the tree). An instance itself is not
+ * and reading it (the old threaded creator's background workers could still be
+ * running when the caller read the tree). An instance itself is not
  * thread-safe, though: concurrent calls to {@link #setFeatureVectors},
  * {@link #calculateClustering()} and {@link #getClusterTree()} on the same
  * instance are not synchronized against each other. Use one instance per
@@ -143,10 +136,10 @@ public class DivisiveHierarchicalClustering<T> implements IClusteringAlgorithm<T
 
 	/**
 	 * Rejects a split that would not make progress: fewer than two children, any
-	 * empty child, or a child as large as the cluster it came from. A splitter
-	 * is injectable, so this is enforced here rather than trusted from the
-	 * splitter -- without it, a splitter that returns its input unchanged (plus
-	 * e.g. an empty cluster) would recurse without ever terminating.
+	 * empty child, or a child as large as the cluster it came from. A splitter is
+	 * injectable, so this is enforced here rather than trusted from the splitter --
+	 * without it, a splitter that returns its input unchanged (plus e.g. an empty
+	 * cluster) would recurse without ever terminating.
 	 */
 	private boolean isValidSplit(ICluster<T> parent, List<ICluster<T>> children) {
 		if (children == null || children.size() < 2)
@@ -168,8 +161,8 @@ public class DivisiveHierarchicalClustering<T> implements IClusteringAlgorithm<T
 
 	/**
 	 * @return {@link #getClusterTree()} cut to {@link #getK()} clusters -- for
-	 *         callers that only need a flat partition, e.g. existing code
-	 *         written against {@link IClusteringAlgorithm}
+	 *         callers that only need a flat partition, e.g. existing code written
+	 *         against {@link IClusteringAlgorithm}
 	 */
 	@Override
 	public IClusteringResult<T, ICluster<T>> getClusteringResult() {

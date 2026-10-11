@@ -225,6 +225,29 @@ public final class ClusterHierarchy<T> {
 		frontierCount = frontierSizes[appliedExpansions];
 	}
 
+	/**
+	 * The smallest aggregation level (as {@link #setAggregationLevel(int)}
+	 * understands it) at which {@code node} is part of the visible frontier --
+	 * the level right after whichever expansion step split {@code node}'s
+	 * parent, read directly off the same {@link #expansionNodes}/{@link
+	 * #frontierSizes} schedule {@link #setAggregationLevel(int)} itself walks,
+	 * so it is exact by construction rather than inferred from {@link
+	 * #getExpansionRank(ClusterTreeNode)} (a different, generic traversal order
+	 * that also ranks leaves and does not directly encode frontier sizes).
+	 */
+	public int getMinimumAggregationLevelFor(ClusterTreeNode<T> node) {
+		requireIndex(node);
+		ClusterTreeNode<T> parent = node.getParent();
+		if (parent == null)
+			return 1;
+
+		int parentIndex = requireIndex(parent);
+		for (int i = 0; i < expansionNodes.length; i++)
+			if (expansionNodes[i] == parentIndex)
+				return frontierSizes[i + 1];
+		throw new IllegalStateException("ClusterHierarchy: parent of a non-root node was never expanded");
+	}
+
 	/** Frontier membership, independent of filtering. */
 	public boolean isVisible(ClusterTreeNode<T> node) {
 		return frontier.get(requireIndex(node));
