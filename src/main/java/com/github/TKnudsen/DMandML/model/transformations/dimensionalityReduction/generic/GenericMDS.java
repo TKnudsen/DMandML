@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 import java.util.function.ToDoubleBiFunction;
+import java.util.logging.Logger;
 
 import com.github.TKnudsen.ComplexDataObject.data.distanceMatrix.DistanceMatrices;
 
@@ -16,6 +17,8 @@ import com.github.TKnudsen.ComplexDataObject.data.distanceMatrix.DistanceMatrice
  * </p>
  */
 public class GenericMDS<T> {
+
+	private static final Logger LOG = Logger.getLogger(GenericMDS.class.getName());
 
 	private static final double DEFAULT_CONVERGENCE_THRESHOLD = 1e-6;
 
@@ -61,7 +64,9 @@ public class GenericMDS<T> {
 		double[][] elementsL = GenericMDSUtils.createRandomArrays(elementsH.size(), outputDim, random);
 
 		double previousStress = Double.NaN;
-		for (int i = 0; i < maxIterations; i++) {
+		long start = System.nanoTime();
+		int i = 0;
+		for (; i < maxIterations; i++) {
 			double distanceMatrixL[][] = DistanceMatrices.distanceMatrix(Arrays.asList(elementsL), distanceFunctionL);
 			double stress = GenericMDSUtils.squaredEuclideanDistance(distanceMatrixH, distanceMatrixL);
 
@@ -73,7 +78,7 @@ public class GenericMDS<T> {
 			previousStress = stress;
 
 			if (printout)
-				System.out.println("MDS: iteration " + (i + 1) + ":Kruskal's stress = " + stress);
+				LOG.fine("MDS: iteration " + (i + 1) + ":Kruskal's stress = " + stress);
 
 			int n = elementsH.size();
 			double newElementsL[][] = new double[n][outputDim];
@@ -95,6 +100,8 @@ public class GenericMDS<T> {
 			}
 			elementsL = newElementsL;
 		}
+		LOG.info(String.format("MDS: ran %d iterations in %.3f s (final stress %s)", i, (System.nanoTime() - start) / 1e9,
+				previousStress));
 		return elementsL;
 	}
 
