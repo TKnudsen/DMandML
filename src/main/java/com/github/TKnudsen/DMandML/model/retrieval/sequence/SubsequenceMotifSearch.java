@@ -36,10 +36,10 @@ import com.github.TKnudsen.ComplexDataObject.data.ranking.Ranking;
  * </p>
  *
  * <p>
- * A reimplementation of legacy the application's {@code
- * MotionSequenceBackend.search4Motion2} routine, generalized from motion
- * frames/sequences to arbitrary {@code T}: that logic was always a generic
- * sequence-retrieval algorithm, not a motion-capture-specific one.
+ * Generalized from a motion-capture subsequence-retrieval routine (locate
+ * where a motion leaves one pose region and later reaches another) to
+ * arbitrary {@code T}: that logic was always a generic sequence-retrieval
+ * algorithm, never actually specific to poses or motion data.
  * </p>
  *
  * @param <T> the sequence item type
