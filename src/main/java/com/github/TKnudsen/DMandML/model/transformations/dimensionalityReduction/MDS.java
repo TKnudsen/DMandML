@@ -17,6 +17,8 @@ import com.github.TKnudsen.ComplexDataObject.model.distanceMeasure.Double.Euclid
 import com.github.TKnudsen.ComplexDataObject.model.transformations.dimensionalityReduction.DimensionalityReduction;
 import com.github.TKnudsen.ComplexDataObject.model.transformations.dimensionalityReduction.DimensionalityReductions;
 
+import java.util.logging.Logger;
+
 /**
  * <p>
  * Multi-dimensional Scaling (MDS) is a non-linear dimension reduction
@@ -32,6 +34,8 @@ import com.github.TKnudsen.ComplexDataObject.model.transformations.dimensionalit
  * @since 2016
  */
 public class MDS<X extends AbstractFeatureVector<?, ?>> extends DimensionalityReduction<X> {
+
+	private static final Logger LOG = Logger.getLogger(MDS.class.getName());
 
 	/**
 	 * Euclidean distance metric for double[]
@@ -191,7 +195,9 @@ public class MDS<X extends AbstractFeatureVector<?, ?>> extends DimensionalityRe
 				featureVectors.size());
 
 		boolean breakCalculation = false;
-		for (int iteration = 0; iteration < maxIterations; iteration++) {
+		long start = System.nanoTime();
+		int iteration = 0;
+		for (; iteration < maxIterations; iteration++) {
 			if (breakCalculation)
 				break;
 
@@ -199,18 +205,18 @@ public class MDS<X extends AbstractFeatureVector<?, ?>> extends DimensionalityRe
 
 			double stress = calculateStress(distanceMatrix, pointDistances, featureVectors);
 			if (Double.isNaN(stress)) {
-				System.err.println("MDS: NaN occurrence in calculation process.");
+				LOG.warning("MDS: NaN occurrence in calculation process.");
 				breakCalculation = true;
 			} else if (lastStress != null && (Math.abs(lastStress / stress - 1)) < stressDifferenceRateToBreak) {
-				System.out.println("MDS: calulation finished. Stress difference smaller than "
-						+ stressDifferenceRateToBreak + " %");
+				LOG.fine("MDS: calulation finished. Stress difference smaller than " + stressDifferenceRateToBreak
+						+ " %");
 				breakCalculation = true;
 			}
 			lastStress = stress;
 
 			// calculate Kruskal's stress for every pair of objects
 			if (printProgress) {
-				System.out.println("MDS: iteration " + (iteration + 1) + ":Kruskal's stress = " + stress);
+				LOG.fine("MDS: iteration " + (iteration + 1) + ":Kruskal's stress = " + stress);
 			}
 
 			// optimize low-dimensional embedding
@@ -235,6 +241,8 @@ public class MDS<X extends AbstractFeatureVector<?, ?>> extends DimensionalityRe
 				for (int j = 0; j < lowDimensionalPoints.size(); j++)
 					lowDimensionalPoints.set(i, newPoints[i]);
 		}
+		LOG.info(String.format("MDS: ran %d iterations in %.3f s (final stress %s)", iteration,
+				(System.nanoTime() - start) / 1e9, lastStress));
 
 		for (int i = 0; i < featureVectors.size(); i++) {
 			X inputFeatureVector = featureVectors.get(i);
