@@ -85,7 +85,7 @@ public abstract class WekaClusteringAlgorithm implements INumericalClusteringAlg
 
 	@Override
 	public void setFeatureVectors(List<? extends NumericalFeatureVector> featureVectors) {
-		this.featureVectors = new ArrayList<>(featureVectors);
+		this.featureVectors = featureVectors == null ? new ArrayList<>() : new ArrayList<>(featureVectors);
 
 		if (featureVectors == null)
 			data = null;
