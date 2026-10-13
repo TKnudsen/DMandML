@@ -33,6 +33,7 @@ public class WekaClusteringTools {
 			clusterer.buildClusterer(data);
 
 			HashMap<Integer, List<NumericalFeatureVector>> fvs = new HashMap<Integer, List<NumericalFeatureVector>>();
+			int unclustered = 0;
 			for (int i = 0; i < data.numInstances(); i++) {
 				Instance inst = data.instance(i);
 				int c;
@@ -44,9 +45,19 @@ public class WekaClusteringTools {
 						fvs.put(c, new ArrayList<NumericalFeatureVector>());
 					fvs.get(c).add((NumericalFeatureVector) featureVectors.get(i));
 				} catch (Exception e) {
-					e.printStackTrace();
+					// e.g. DBSCAN throws a message-less Exception for every instance it
+					// classifies as noise (not an error, just unclustered); counted and
+					// reported once below instead of a full stack trace per instance.
+					unclustered++;
 				}
 			}
+			if (unclustered > 0)
+				System.err.println("WekaClusteringTools: " + clusteringName + " ("
+						+ clusterer.getClass().getSimpleName() + ") left " + unclustered + " of "
+						+ data.numInstances() + " instances unclustered (e.g. DBSCAN noise points); if this"
+						+ " is most of the data, the clusterer's parameters are likely mismatched to this"
+						+ " feature space.");
+
 			List<NumericalFeatureVectorCluster> clusters = new ArrayList<>();
 			for (Integer i : fvs.keySet())
 				clusters.add(new NumericalFeatureVectorCluster(fvs.get(i), clusteringName + " Cluster " + i));
