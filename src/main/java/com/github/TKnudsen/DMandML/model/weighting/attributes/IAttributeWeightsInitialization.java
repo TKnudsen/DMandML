@@ -1,6 +1,7 @@
 package com.github.TKnudsen.DMandML.model.weighting.attributes;
 
 import java.util.List;
+
 import com.github.TKnudsen.ComplexDataObject.data.features.mixedData.MixedDataFeatureVector;
 
 /**

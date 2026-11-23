@@ -1,7 +1,5 @@
 package test.com.github.TKnudsen.DMandML.model.weighting.attributes;
 
-import com.github.TKnudsen.DMandML.model.weighting.attributes.AttributeWeightsInitialization;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -10,6 +8,7 @@ import java.util.List;
 import com.github.TKnudsen.ComplexDataObject.data.features.FeatureType;
 import com.github.TKnudsen.ComplexDataObject.data.features.mixedData.MixedDataFeature;
 import com.github.TKnudsen.ComplexDataObject.data.features.mixedData.MixedDataFeatureVector;
+import com.github.TKnudsen.DMandML.model.weighting.attributes.AttributeWeightsInitialization;
 
 /**
  * <p>

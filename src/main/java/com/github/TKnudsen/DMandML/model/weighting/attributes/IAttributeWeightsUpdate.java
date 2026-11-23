@@ -3,6 +3,7 @@ package com.github.TKnudsen.DMandML.model.weighting.attributes;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+
 import com.github.TKnudsen.ComplexDataObject.data.features.mixedData.MixedDataFeatureVector;
 
 /**

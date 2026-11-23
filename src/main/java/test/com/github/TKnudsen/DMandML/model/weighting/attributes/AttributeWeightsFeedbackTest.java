@@ -1,11 +1,5 @@
 package test.com.github.TKnudsen.DMandML.model.weighting.attributes;
 
-import com.github.TKnudsen.DMandML.model.weighting.attributes.AttributeWeightsInitialization;
-import com.github.TKnudsen.DMandML.model.weighting.attributes.PearsonBasedAttributeWeightCalculator;
-import com.github.TKnudsen.DMandML.model.weighting.attributes.PairwiseFeatureVectorDistanceUpdate;
-import com.github.TKnudsen.DMandML.model.weighting.attributes.PairwiseFeatureVectorSimilarityUpdate;
-import com.github.TKnudsen.DMandML.model.weighting.attributes.SimilarityController;
-
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -17,6 +11,11 @@ import java.util.Map.Entry;
 import com.github.TKnudsen.ComplexDataObject.data.features.FeatureType;
 import com.github.TKnudsen.ComplexDataObject.data.features.mixedData.MixedDataFeature;
 import com.github.TKnudsen.ComplexDataObject.data.features.mixedData.MixedDataFeatureVector;
+import com.github.TKnudsen.DMandML.model.weighting.attributes.AttributeWeightsInitialization;
+import com.github.TKnudsen.DMandML.model.weighting.attributes.PairwiseFeatureVectorDistanceUpdate;
+import com.github.TKnudsen.DMandML.model.weighting.attributes.PairwiseFeatureVectorSimilarityUpdate;
+import com.github.TKnudsen.DMandML.model.weighting.attributes.PearsonBasedAttributeWeightCalculator;
+import com.github.TKnudsen.DMandML.model.weighting.attributes.SimilarityController;
 
 /**
  * <p>

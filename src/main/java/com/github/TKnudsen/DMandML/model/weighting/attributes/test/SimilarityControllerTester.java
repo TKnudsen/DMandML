@@ -1,13 +1,12 @@
 package com.github.TKnudsen.DMandML.model.weighting.attributes.test;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import com.github.TKnudsen.ComplexDataObject.data.features.FeatureType;
 import com.github.TKnudsen.ComplexDataObject.data.features.mixedData.MixedDataFeature;
