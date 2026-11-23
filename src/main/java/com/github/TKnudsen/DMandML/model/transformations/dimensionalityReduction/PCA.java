@@ -21,15 +21,16 @@ import weka.core.Instances;
 /**
  * <p>
  * Principal component analysis using WEKA's PrincipalComponents algorithm.
- * Default parameters: -D Don't normalize input data. TODO normalization flag
- * does not apply to WEKA's PCA any more. Check -R Retain enough PC attributes
+ * With normalization disabled, -C centers the data and uses its covariance
+ * matrix. With normalization enabled, Weka standardizes the data and uses
+ * the correlation matrix. -R retains enough PC attributes
  * to account for this proportion of variance in the original data. (default =
  * 0.95) -O Transform through the PC space and back to the original space. -A
  * Maximum number of attributes to include in transformed attribute names. (-1
  * = include all)
  * </p>
  *
- * @version 1.05
+ * @version 1.06
  * @since 2016
  */
 public class PCA extends DimensionalityReduction<NumericalFeatureVector> {
@@ -62,11 +63,8 @@ public class PCA extends DimensionalityReduction<NumericalFeatureVector> {
 	}
 
 	/**
-	 * @deprecated normalization flag is not provided with WEKA's PCA implementation
-	 *             (any more)
 	 * @param featureVectors       input feature vector objects
-	 * @param normalize            as to whether the data shall be normalized in
-	 *                             advanced (recommended)
+	 * @param normalize            whether Weka standardizes rather than only centers the data
 	 * @param outputDimensionality target dimensionality of the low-dimensional data
 	 *                             representation
 	 */
@@ -77,11 +75,8 @@ public class PCA extends DimensionalityReduction<NumericalFeatureVector> {
 	}
 
 	/**
-	 * @deprecated normalization flag is not provided with WEKA's PCA implementation
-	 *             (any more)
 	 * @param featureVectors           input feature vector objects
-	 * @param normalize                as to whether the data shall be normalized in
-	 *                                 advanced (recommended)
+	 * @param normalize                whether Weka standardizes rather than only centers the data
 	 * @param minimumRemainingVariance percentage of variance that should be
 	 *                                 preserved
 	 */
@@ -98,7 +93,9 @@ public class PCA extends DimensionalityReduction<NumericalFeatureVector> {
 		List<String> parameters = new ArrayList<>();
 
 		if (!normalize)
-			parameters.add("-D");
+			// Weka PrincipalComponents: -C centers (covariance matrix) instead of standardizing (correlation),
+			// i.e. no normalization. There is no -D option (it threw "Illegal options: -D").
+			parameters.add("-C");
 
 		if (!Double.isNaN(minimumRemainingVariance) && minimumRemainingVariance > 0.0
 				&& minimumRemainingVariance <= 1.0) {
