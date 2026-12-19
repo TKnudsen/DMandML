@@ -5,7 +5,7 @@ import com.github.TKnudsen.DMandML.data.cluster.ICluster;
 import com.github.TKnudsen.DMandML.data.cluster.IClusteringResult;
 
 /**
- * @author Christian Ritter @author Juergen Bernard
+ * @author Christian Ritter, Juergen Bernard
  * @version 1.02
  * @since 2016
  */
