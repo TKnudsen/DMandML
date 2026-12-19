@@ -18,7 +18,7 @@ import com.github.TKnudsen.DMandML.data.cluster.featureVector.IFeatureVectorClus
  * Applied Mathematics. 20: 53-65. doi:10.1016/0377-0427(87)90125-7.
  * </p>
  *
- * @author Christian Ritter @author Juergen Bernard
+ * @author Christian Ritter, Juergen Bernard
  * @version 1.04
  * @since 2016
  */
