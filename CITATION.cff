@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: >-
+  If you use DMandML, please cite this software using the metadata below.
+type: software
+title: "DMandML: A Java Library for Data Mining and Machine Learning"
+version: "0.1.0"
+doi: 10.5281/zenodo.2272888
+authors:
+  - family-names: "Bernard"
+    given-names: "Juergen"
+  - family-names: "Ritter"
+    given-names: "Christian"
+  - family-names: "Lehmann"
+    given-names: "Markus"
+  - family-names: "Müller"
+    given-names: "Martin"
+  - name: "DMandML contributors"
+abstract: >-
+  DMandML is a Java library of reusable data mining and machine learning
+  components. It provides classification, regression, clustering, outlier
+  detection, dimensionality reduction, active learning, distance measures,
+  sampling, and model evaluation. The library builds on ComplexDataObject
+  and statistics and integrates algorithms from libraries including Weka,
+  ELKI, and Smile behind shared interfaces.
+license: Apache-2.0
+repository-code: "https://github.com/TKnudsen/DMandML"
+url: "https://github.com/TKnudsen/DMandML"
+keywords:
+  - Java
+  - data mining
+  - machine learning
+  - active learning
+  - dimensionality reduction
+  - research software
