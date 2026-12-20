@@ -14,6 +14,8 @@ authors:
     given-names: "Markus"
   - family-names: "Müller"
     given-names: "Martin"
+  - family-names: "Blaga"
+    given-names: "Cristi"
   - name: "DMandML contributors"
 abstract: >-
   DMandML is a Java library of reusable data mining and machine learning
@@ -29,6 +31,8 @@ keywords:
   - Java
   - data mining
   - machine learning
+  - supervised machine learning
+  - unsupervised machine learning
   - active learning
   - dimensionality reduction
   - research software
