@@ -1,0 +1,21 @@
+{
+    "title": "DMandML: A Java Library for Data Mining and Machine Learning",
+    "description": "DMandML is a Java library of reusable data mining and machine learning components. It provides classification, regression, clustering, outlier detection, dimensionality reduction, active learning, distance measures, sampling, and model evaluation. The library builds on ComplexDataObject and statistics and integrates algorithms from libraries including Weka, ELKI, and Smile behind shared interfaces.",
+    "upload_type": "software",
+    "license": "Apache-2.0",
+    "creators": [
+        {"name": "Bernard, Juergen"},
+        {"name": "Ritter, Christian"},
+        {"name": "Lehmann, Markus"},
+        {"name": "Müller, Martin"},
+        {"name": "DMandML contributors"}
+    ],
+    "keywords": [
+        "Java",
+        "data mining",
+        "machine learning",
+        "active learning",
+        "dimensionality reduction",
+        "research software"
+    ]
+}
