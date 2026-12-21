@@ -12,7 +12,8 @@ import com.github.TKnudsen.DMandML.model.tools.ELKITools;
 import de.lmu.ifi.dbs.elki.data.NumberVector;
 import de.lmu.ifi.dbs.elki.data.type.TypeUtil;
 import de.lmu.ifi.dbs.elki.database.Database;
-import de.lmu.ifi.dbs.elki.database.ids.DBIDIter;
+import de.lmu.ifi.dbs.elki.database.ids.DBIDArrayIter;
+import de.lmu.ifi.dbs.elki.database.ids.DBIDUtil;
 import de.lmu.ifi.dbs.elki.database.relation.Relation;
 
 /**
@@ -58,26 +59,20 @@ public class ELKIDataWrapper {
 	}
 
 	public void setFeatureVectors(List<? extends NumericalFeatureVector> featureVectors) {
-		this.featureVectors = new ArrayList<>(featureVectors);
+		List<NumericalFeatureVector> newFeatureVectors = new ArrayList<>(featureVectors);
+		Database newDatabase = ELKITools.createAndInitializeELKIDatabase(newFeatureVectors);
+		Map<NumberVector, NumericalFeatureVector> newLookupTable = new HashMap<>();
+		Relation<NumberVector> relation = newDatabase.getRelation(TypeUtil.NUMBER_VECTOR_FIELD);
 
-		db = null;
-		if (featureVectors == null)
-			return;
-
-		db = ELKITools.createAndInitializeELKIDatabase(featureVectors);
-
-		// create lookup table
-		lookupTable = new HashMap<>();
-
-		Relation<NumberVector> rel = db.getRelation(TypeUtil.NUMBER_VECTOR_FIELD);
-
-		int i = 0;
-		for (DBIDIter it = rel.getDBIDs().iter(); it.valid(); it.advance()) {
-			NumberVector v = rel.get(it);
-
-			// TODO this is dirty! it assumes that the order is always preserved.
-			lookupTable.put(v, featureVectors.get(i++));
+		// StaticArrayDatabase assigns array rows to the corresponding DBID array offsets.
+		for (DBIDArrayIter it = DBIDUtil.ensureArray(relation.getDBIDs()).iter(); it.valid(); it.advance()) {
+			newLookupTable.put(relation.get(it), newFeatureVectors.get(it.getOffset()));
 		}
+
+		// Publish the replacement only after initialization and lookup construction succeed.
+		this.featureVectors = newFeatureVectors;
+		db = newDatabase;
+		lookupTable = newLookupTable;
 	}
 
 	public Database getDB() {
