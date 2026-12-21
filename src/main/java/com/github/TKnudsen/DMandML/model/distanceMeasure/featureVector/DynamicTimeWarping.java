@@ -5,7 +5,9 @@ import com.github.TKnudsen.ComplexDataObject.model.distanceMeasure.IDistanceMeas
 
 /**
  * <p>
- * Euclidean's Distance Measure for NumericalFeatureVectors
+ * Adapts the array-based FastDTW distance to numerical feature vectors,
+ * preserving its radius setting. Vector coordinates are interpreted as ordered
+ * samples rather than interchangeable attributes.
  * </p>
  *
  * @version 1.01
