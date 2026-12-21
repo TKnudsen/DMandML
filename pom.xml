@@ -5,20 +5,20 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.github.tknudsen</groupId>
 	<artifactId>dm-and-ml</artifactId>
-	<version>0.1.0-SNAPSHOT</version>
+	<version>0.1.0</version>
 	<name>DMandML</name>
 	<description>A library that performs data mining and machine learning tasks</description>
 	<url>https://github.com/TKnudsen/DMandML</url>
 	<licenses>
 		<license>
 			<name>Apache License 2.0</name>
-			<url>http://www.spdx.org/licenses/Apache-2.0</url>
+			<url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
 		</license>
 	</licenses>
 	<scm>
 		<url>https://github.com/TKnudsen/DMandML</url>
-		<connection>https://github.com/TKnudsen/DMandML.git</connection>
-		<developerConnection>https://github.com/TKnudsen/DMandML.git</developerConnection>
+		<connection>scm:git:https://github.com/TKnudsen/DMandML.git</connection>
+		<developerConnection>scm:git:https://github.com/TKnudsen/DMandML.git</developerConnection>
 	</scm>
 	<developers>
 		<developer>
@@ -29,13 +29,9 @@
 	</developers>
 	<distributionManagement>
 		<snapshotRepository>
-			<id>ossrh</id>
-			<url>https://oss.sonatype.org/content/repositories/snapshots</url>
+			<id>central</id>
+			<url>https://central.sonatype.com/repository/maven-snapshots/</url>
 		</snapshotRepository>
-		<repository>
-			<id>ossrh</id>
-			<url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
-		</repository>
 	</distributionManagement>
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -228,53 +224,17 @@
 				</executions>
 				<configuration>
 					<encoding>UTF-8</encoding>
-					<failOnError>false</failOnError>
+					<failOnError>true</failOnError>
 				</configuration>
 			</plugin>
 			<plugin>
-				<!--<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-gpg-plugin</artifactId>
-				<version>3.0.1</version>
-				<executions>
-					<execution>
-						<id>sign-artifacts</id>
-						<phase>verify</phase>
-						<goals>
-							<goal>sign</goal>
-						</goals>
-					</execution>
-				</executions>-->
-				<groupId>org.simplify4u.plugins</groupId>
-				<artifactId>sign-maven-plugin</artifactId>
-				<version>1.0.1</version>
-				<executions>
-					<execution>
-						<goals>
-							<goal>sign</goal>
-						</goals>
-						<configuration>
-							<keyId>
-								<!-- key id in hex, optional -->
-							</keyId>
-							<keyPass>
-								<!-- private key passphrase, can be encrypted -->
-							</keyPass>
-							<keyFile>
-								<!-- private key file location -->
-							</keyFile>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-			<plugin>
-				<groupId>org.sonatype.plugins</groupId>
-				<artifactId>nexus-staging-maven-plugin</artifactId>
-				<version>1.6.7</version>
+				<groupId>org.sonatype.central</groupId>
+				<artifactId>central-publishing-maven-plugin</artifactId>
+				<version>0.12.0</version>
 				<extensions>true</extensions>
 				<configuration>
-					<serverId>ossrh</serverId>
-					<nexusUrl>https://oss.sonatype.org/</nexusUrl>
-					<autoReleaseAfterClose>true</autoReleaseAfterClose>
+					<publishingServerId>central</publishingServerId>
+					<autoPublish>false</autoPublish>
 				</configuration>
 			</plugin>
 		</plugins>
@@ -282,9 +242,27 @@
 	<profiles>
 		<profile>
 			<id>release</id>
-			<properties>
-				<sourceDirectory>../src/main/java</sourceDirectory>
-			</properties>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-gpg-plugin</artifactId>
+						<version>3.2.8</version>
+						<configuration>
+							<bestPractices>true</bestPractices>
+						</configuration>
+						<executions>
+							<execution>
+								<id>sign-artifacts</id>
+								<phase>verify</phase>
+								<goals>
+									<goal>sign</goal>
+								</goals>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
 		</profile>
 	</profiles>
 </project>
