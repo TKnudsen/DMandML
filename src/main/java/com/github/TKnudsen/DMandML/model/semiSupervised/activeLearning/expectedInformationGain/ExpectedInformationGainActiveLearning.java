@@ -18,7 +18,7 @@ import com.github.TKnudsen.DMandML.model.supervised.classifier.Classifier;
 import com.github.TKnudsen.DMandML.model.supervised.classifier.Classifiers;
 import com.github.TKnudsen.DMandML.model.supervised.classifier.WekaClassifierWrapper;
 import com.github.TKnudsen.DMandML.model.supervised.classifier.use.IClassificationApplicationFunction;
-import com.github.TKnudsen.statistics.Entropy;
+import com.github.TKnudsen.statistics.diversity.Entropy;
 
 /**
  * <p>
