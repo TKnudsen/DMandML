@@ -11,9 +11,10 @@ import com.github.TKnudsen.ComplexDataObject.model.transformations.dimensionalit
 
 /**
  * <p>
- * Implementation of Fisher's linear discriminant (FLD), a special form of
- * LDA, based on the "Smile" library. Instances of this class are created via
- * the {@link FLDs} class.
+ * Stores the Fisher linear discriminant projection computed by {@link FLDs}
+ * using the Smile library. This result object retains the fitted-item mapping,
+ * not the Smile model. It retrieves fitted coordinates but cannot project new
+ * items or recalculate the projection after the input changes.
  * </p>
  */
 public class FLD implements IDimensionalityReduction<NumericalFeatureVector, NumericalFeatureVector> {
@@ -25,11 +26,24 @@ public class FLD implements IDimensionalityReduction<NumericalFeatureVector, Num
 		this.highToLow = highToLow;
 	}
 
+	/**
+	 * Looks up an item in the mapping computed by the factory.
+	 *
+	 * @param numericalFeatureVector item to look up
+	 * @return a one-element list containing its fitted coordinates, or a null entry if no mapping exists
+	 */
 	@Override
 	public List<NumericalFeatureVector> transform(NumericalFeatureVector numericalFeatureVector) {
 		return transform(Collections.singletonList(numericalFeatureVector));
 	}
 
+	/**
+	 * Retrieves stored coordinates in input order. Missing keys produce null
+	 * entries at their original positions; this method does not fit or interpolate.
+	 *
+	 * @param numericalFeatureVectors items to look up
+	 * @return one entry per input item, including null for items absent from the mapping
+	 */
 	@Override
 	public List<NumericalFeatureVector> transform(List<NumericalFeatureVector> numericalFeatureVectors) {
 
@@ -55,9 +69,13 @@ public class FLD implements IDimensionalityReduction<NumericalFeatureVector, Num
 		return Collections.unmodifiableMap(highToLow);
 	}
 
+	/**
+	 * Keeps the mapping already computed by {@link FLDs#compute(List, String, int)}.
+	 * This result object does not retain the training model for recalculation.
+	 */
 	@Override
 	public void calculateDimensionalityReduction() {
-		// TODO Auto-generated method stub
+		// The factory supplies a completed mapping; no additional calculation is required.
 	}
 
 }

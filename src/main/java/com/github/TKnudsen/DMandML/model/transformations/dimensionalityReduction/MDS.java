@@ -50,7 +50,7 @@ public class MDS<X extends AbstractFeatureVector<?, ?>> extends DimensionalityRe
 	private double dmMin;
 	private double dmMax;
 
-	// TODO integrate alternative termination criterion
+	// Stop at the iteration limit or when relative stress change falls below the threshold.
 	private int maxIterations = 1000;
 	private Double lastStress = null;
 	private double stressDifferenceRateToBreak = 0.000001;
@@ -58,7 +58,10 @@ public class MDS<X extends AbstractFeatureVector<?, ?>> extends DimensionalityRe
 	protected boolean printProgress = false;
 
 	private double normMinMax(double val) {
-		return (val - getDmMin()) / (dmMax - getDmMin());
+		if (!Double.isFinite(val) || val < 0.0)
+			throw new IllegalArgumentException("MDS requires finite, nonnegative input distances");
+
+		return dmMax == 0.0 ? 0.0 : (val - getDmMin()) / (dmMax - getDmMin());
 	}
 
 	public MDS(List<X> featureVectors, IDistanceMeasure<X> distanceMeasure, int outputDimensionality) {
@@ -149,7 +152,7 @@ public class MDS<X extends AbstractFeatureVector<?, ?>> extends DimensionalityRe
 		for (int i = 0; i < count; i++) {
 			double[] point = new double[dimensionality];
 			for (int dim = 0; dim < dimensionality; dim++)
-				point[dim] = random.nextDouble();
+				point[dim] = dmMax == 0.0 ? 0.0 : random.nextDouble();
 			lowDimensionalPoints.add(point);
 		}
 
@@ -178,6 +181,7 @@ public class MDS<X extends AbstractFeatureVector<?, ?>> extends DimensionalityRe
 			throw new NullPointerException("MDS: feature vectors null");
 
 		mapping = new LinkedHashMap<>();
+		lastStress = null;
 
 		if (distanceMatrix == null)
 			calculateDistanceMatrix(featureVectors);
@@ -186,30 +190,36 @@ public class MDS<X extends AbstractFeatureVector<?, ?>> extends DimensionalityRe
 			throw new IllegalArgumentException("MDS: wrong input.");
 
 		DistanceMatrixStatistics<X> distanceMatrixStatistics = new DistanceMatrixStatistics<>(distanceMatrix);
-		dmMin = distanceMatrixStatistics.getMinDistance();
-		dmMax = distanceMatrixStatistics.getMaxDistance();
+		double minimum = distanceMatrixStatistics.getMinDistance();
+		double maximum = distanceMatrixStatistics.getMaxDistance();
+		if (featureVectors.size() > 1
+				&& (!Double.isFinite(minimum) || !Double.isFinite(maximum) || minimum < 0.0))
+			throw new IllegalArgumentException("MDS requires finite, nonnegative input distances");
+
+		// Zero self-distance is the normalization origin, even when all off-diagonal distances are positive.
+		dmMin = 0.0;
+		dmMax = featureVectors.size() > 1 ? maximum : 0.0;
 
 		// initialize points of the low-dimensional embedding
 		List<double[]> lowDimensionalPoints = initializeLowDimensionalPoints(outputDimensionality,
 				featureVectors.size());
 
-		boolean breakCalculation = false;
 		long start = System.nanoTime();
 		int iteration = 0;
 		for (; iteration < maxIterations; iteration++) {
-			if (breakCalculation)
-				break;
-
 			double[][] pointDistances = calculatePointDistances(lowDimensionalPoints);
 
 			double stress = calculateStress(distanceMatrix, pointDistances, featureVectors);
 			if (Double.isNaN(stress)) {
 				LOG.warning("MDS: NaN occurrence in calculation process.");
-				breakCalculation = true;
-			} else if (lastStress != null && (Math.abs(lastStress / stress - 1)) < stressDifferenceRateToBreak) {
-				LOG.fine("MDS: calulation finished. Stress difference smaller than " + stressDifferenceRateToBreak
-						+ " %");
-				breakCalculation = true;
+				lastStress = stress;
+				break;
+			} else if (stress == 0.0
+					|| lastStress != null && Math.abs(lastStress / stress - 1) < stressDifferenceRateToBreak) {
+				LOG.fine("MDS: calculation finished. Relative stress change smaller than " + stressDifferenceRateToBreak
+						+ " (ratio)");
+				lastStress = stress;
+				break;
 			}
 			lastStress = stress;
 
