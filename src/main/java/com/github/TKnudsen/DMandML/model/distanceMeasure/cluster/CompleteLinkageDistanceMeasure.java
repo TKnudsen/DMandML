@@ -5,7 +5,11 @@ import java.util.function.ToDoubleBiFunction;
 import com.github.TKnudsen.DMandML.data.cluster.ICluster;
 
 /**
- * @version 1.02
+ * <p>
+ * Computes the maximum element distance between two clusters.
+ * </p>
+ *
+ * @version 1.03
  * @since 2016
  */
 public class CompleteLinkageDistanceMeasure<T> extends ClusterDistanceMeasure<T> {
@@ -34,14 +38,21 @@ public class CompleteLinkageDistanceMeasure<T> extends ClusterDistanceMeasure<T>
 		return "Complete Linkage Distance";
 	}
 
-	@Override
 	/**
-	 * TODO: identical with maximum distance. check if this is correct.
+	 * Returns the maximum distance over pairs with one element from each cluster.
+	 *
+	 * @param c1 the first cluster
+	 * @param c2 the second cluster
+	 * @return the complete-linkage distance, or {@link Double#MAX_VALUE} if either cluster is empty
 	 */
+	@Override
 	public double getDistance(ICluster<T> c1, ICluster<T> c2) {
-		double distance = Double.MAX_VALUE;
+		if (c1.getElements().isEmpty() || c2.getElements().isEmpty())
+			return Double.MAX_VALUE;
+
+		double distance = Double.NEGATIVE_INFINITY;
 		for (T idObject1 : c1.getElements()) {
-			for (T idObject2 : c1.getElements()) {
+			for (T idObject2 : c2.getElements()) {
 				distance = Math.max(distance, getDistanceMeasure().applyAsDouble(idObject1, idObject2));
 			}
 		}
