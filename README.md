@@ -14,13 +14,12 @@ own data shapes directly.
 
 ## Installation and build
 
-The current source targets **DMandML 0.1.0**, requires **Java 21** and builds with Maven.
-Version 0.1.0 is being prepared for publication; it is not yet a published Maven Central release.
-The latest historical Central release is 0.0.4.
+The current release is **DMandML 0.1.0**, available from Maven Central.
+It requires **Java 21** and builds with Maven.
 
-The source currently depends on the prepared `complex-data-object:0.3.2` and
-`statistics:0.1.0`. CDO 0.3.2 is not published yet; until it is available,
-validate DMandML and the matching CDO sources together in a Maven reactor.
+It depends on `complex-data-object:0.3.2` and `statistics:0.1.0`, both
+available from Maven Central. Standalone verification passed with an
+isolated Maven cache resolving the published dependencies.
 FastDTW uses `com.github.davidmoten:fastdtw:0.1` from Maven Central, with compatibility
 handling for singleton paths and radius-zero recursion. See
 [distance backend compatibility](docs/distance-backend-compatibility.md).
