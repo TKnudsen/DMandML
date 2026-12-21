@@ -2,7 +2,6 @@ package com.github.TKnudsen.DMandML.model.supervised.classifier.impl;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -21,6 +20,13 @@ import com.github.TKnudsen.DMandML.data.classification.LabelDistributionTools;
 import com.github.TKnudsen.DMandML.model.supervised.classifier.IClassifier;
 
 /**
+ * <p>
+ * Combines classifier predictions using per-label arithmetic means. Complete,
+ * finite member distributions over the same label alphabet are required for a
+ * normalized probability result. Partial or differing label support is not
+ * reconciled automatically; see {@link #getLabelDistribution(Object)}.
+ * </p>
+ *
  * @version 1.03
  * @since 2018
  */
@@ -50,10 +56,19 @@ public class EnsembleClassifier<FV> implements IClassifier<FV> {
 		return classAttribute;
 	}
 
+	/**
+	 * Trains each member on the supplied instances. Member exceptions are reported
+	 * and training continues with the remaining members; a failed member is not
+	 * removed or marked inactive. Callers must ensure member models are current
+	 * before using ensemble results.
+	 *
+	 * @param featureVectors shared training data
+	 * @throws IllegalArgumentException if fewer than two instances are supplied
+	 */
 	@Override
 	public void train(List<FV> featureVectors) {
 
-		// TODO Implementations do this. Consider it as part of the contract.
+		// This ensemble requires at least two training instances before delegating to its members.
 		if (featureVectors.size() < 2) {
 			throw new IllegalArgumentException("at least two training instances required");
 		}
@@ -83,18 +98,31 @@ public class EnsembleClassifier<FV> implements IClassifier<FV> {
 		List<String> labels = new ArrayList<String>();
 		for (FV fv : featureVectors) {
 			Map<String, Double> labelDistribution = getLabelDistribution(fv);
-			if (labelDistribution != null && labelDistribution.size() == 0)
+			if (labelDistribution == null || labelDistribution.isEmpty()) {
 				labels.add(null);
-			else {
-				Entry<String, Double> entryWithHighestProbability = Collections.max(labelDistribution.entrySet(),
-						Map.Entry.comparingByValue());
-				String label = entryWithHighestProbability.getKey();
-				labels.add(label);
+				continue;
 			}
+			// Failed classifiers can contribute NaN probabilities, which do not identify a winning label.
+			Entry<String, Double> winner = labelDistribution.entrySet().stream()
+					.filter(entry -> entry.getValue() != null && Double.isFinite(entry.getValue()))
+					.max(Map.Entry.comparingByValue()).orElse(null);
+			labels.add(winner == null ? null : winner.getKey());
 		}
 		return labels;
 	}
 
+	/**
+	 * Averages each label over members that provide a non-NaN value for that
+	 * label. Null member maps are skipped. A missing label is not counted as zero,
+	 * and a label without any usable values receives NaN.
+	 *
+	 * The result is not normalized across labels. For example, members returning
+	 * only A=1 and only B=1 produce A=1, B=1. Use complete, finite distributions
+	 * over an identical alphabet when normalized probabilities are required.
+	 *
+	 * @param featureVector item to classify
+	 * @return per-label means in the combined label-alphabet order, which may not sum to one
+	 */
 	@Override
 	public Map<String, Double> getLabelDistribution(FV featureVector) {
 
@@ -135,6 +163,15 @@ public class EnsembleClassifier<FV> implements IClassifier<FV> {
 		return labelDistribution;
 	}
 
+	/**
+	 * Merges member classification results using per-label means. Unlike the raw
+	 * map returned by {@link #getLabelDistribution(Object)}, the resulting
+	 * {@link LabelDistribution} rejects finite probability sums other than one.
+	 * Members therefore need compatible label support here as well.
+	 *
+	 * @param featureVectors items to classify
+	 * @return merged member results
+	 */
 	@Override
 	public IClassificationResult<FV> createClassificationResult(List<? extends FV> featureVectors) {
 
