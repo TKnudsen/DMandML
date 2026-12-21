@@ -13,7 +13,7 @@ import com.github.TKnudsen.ComplexDataObject.model.tools.DataConversion;
 import com.github.TKnudsen.DMandML.data.classification.IClassificationResult;
 import com.github.TKnudsen.DMandML.model.semiSupervised.activeLearning.AbstractActiveLearningModel;
 import com.github.TKnudsen.DMandML.model.supervised.classifier.use.IClassificationApplicationFunction;
-import com.github.TKnudsen.statistics.SimpsonsIndex;
+import com.github.TKnudsen.statistics.diversity.SimpsonsIndex;
 
 /**
  * @version 1.04

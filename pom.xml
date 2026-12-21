@@ -51,7 +51,7 @@
 		<dependency>
 			<groupId>com.github.tknudsen</groupId>
 			<artifactId>statistics</artifactId>
-			<version>0.1.0-SNAPSHOT</version>
+			<version>0.1.0</version>
 		</dependency>
 		<!-- Pin org.json to a current build; the version pulled in transitively is
 		     outdated and flagged by Dependabot. -->
@@ -183,7 +183,7 @@
 		<dependency>
 			<groupId>com.github.tknudsen</groupId>
 			<artifactId>complex-data-object</artifactId>
-			<version>0.3.1-SNAPSHOT</version>
+			<version>0.3.2</version>
 		</dependency>
 		<dependency>
 			<groupId>com.jujutsu</groupId>
