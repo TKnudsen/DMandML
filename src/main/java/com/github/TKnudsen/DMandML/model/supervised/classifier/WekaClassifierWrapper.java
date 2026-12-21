@@ -129,8 +129,10 @@ public abstract class WekaClassifierWrapper<FV extends IFeatureVectorObject<?, ?
 	private void buildClassifier(List<FV> featureVectors, double weights[]) {
 		ensureInitialized();
 		Instances trainData = WekaConversion.getLabeledInstances(featureVectors, getClassAttribute(), true);
-		for (int i = 0; i < trainData.size(); i++) {
-			trainData.get(i).setWeight(weights[i]);
+		if (trainData != null) {
+			for (int i = 0; i < trainData.size(); i++) {
+				trainData.get(i).setWeight(weights[i]);
+			}
 		}
 		buildClassifier(trainData);
 	}
@@ -206,8 +208,7 @@ public abstract class WekaClassifierWrapper<FV extends IFeatureVectorObject<?, ?
 
 		Instances testData = WekaConversion.getInstances(featureVectors, false);
 
-		// TODO This should never happen! Why COULD it happen?
-		// (In doubt, WekaConversion.getInstances should throw!)
+		// Preserve positional correspondence between converted instances and feature vectors.
 		if (testData.size() != featureVectors.size()) {
 			throw new IllegalArgumentException("WekaConversion failed");
 		}
@@ -262,8 +263,7 @@ public abstract class WekaClassifierWrapper<FV extends IFeatureVectorObject<?, ?
 		labelDistributionMap.clear();
 		trainedSuccessfully = false;
 		if (trainData == null) {
-			// Sigh. The WekaConversion returns this when it is given an empty list.
-			// Why? 
+			// An empty training set resets the model without fitting Weka.
 			return;
 		}
 		if (trainData.size() < 2) {
