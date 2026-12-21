@@ -62,7 +62,7 @@ The obsolete Java-ML Maven dependency, bundled artifact and checkout-local Maven
 profile have been removed. The replacement FastDTW artifact has no runtime
 dependencies of its own. The release profile is selected with `-Prelease`.
 
-This source uses newly added CDO distance APIs and now declares CDO 0.3.2.
-That version is prepared but not published yet. Validate both projects together
-in a Maven reactor until CDO 0.3.2 is available. The published CDO 0.3.1 binary
-does not contain the new APIs and must remain unchanged.
+DMandML 0.1.0 declares the published CDO 0.3.2 dependency containing the new
+distance APIs. Standalone verification passed with an isolated Maven cache
+resolving CDO 0.3.2 directly from Maven Central. The older CDO 0.3.1 binary
+does not contain these APIs and remains unchanged.
